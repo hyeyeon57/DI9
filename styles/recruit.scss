@@ -1,0 +1,316 @@
+@import "_mixin";
+@import "_variable";
+@import "_svg";
+
+.recruit {
+  .inner {
+    .title-area {
+      .text-list {
+        margin-top: wRem(80);
+        & > li {
+          & > strong {
+            display: block;
+            font-size: wRem(40);
+            line-height: wRem(54);
+            margin-bottom: wRem(30);
+          }
+          & > p {
+            margin-bottom: wRem(30);
+            font-size: wRem(18);
+            line-height: wRem(28);
+            word-break: keep-all;
+            &.middle {
+              font-size: wRem(26);
+              line-height: wRem(40);
+            }
+            &:last-of-type {
+              margin-bottom: 0;
+            }
+          }
+          & + li {
+            margin-top: wRem(160);
+          }
+          .welfare-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: wRem(100);
+            li {
+              width: calc(25% - wRem(105));
+              strong {
+                display: block;
+                font-size: wRem(26);
+                line-height: wRem(36);
+                &::before {
+                  content: "";
+                  display: block;
+                  width: wRem(90);
+                  height: wRem(80);
+                  @include bgSize;
+                  margin-bottom: wRem(30);
+                }
+              }
+              p {
+                margin-top: wRem(20);
+                font-size: wRem(18);
+                line-height: wRem(28);
+                word-break: keep-all;
+              }
+              &:nth-child(1) {
+                strong {
+                  &::before {
+                    background-image: url($recruitWelfare1);
+                  }
+                }
+              }
+              &:nth-child(2) {
+                strong {
+                  &::before {
+                    background-image: url($recruitWelfare2);
+                  }
+                }
+              }
+              &:nth-child(3) {
+                strong {
+                  &::before {
+                    background-image: url($recruitWelfare3);
+                  }
+                }
+              }
+              &:nth-child(4) {
+                strong {
+                  &::before {
+                    background-image: url($recruitWelfare4);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    .contents {
+      margin-top: wRem(160);
+      .sub-title {
+        font-size: wRem(60);
+        line-height: wRem(80);
+        span {
+          color: $di9blue;
+        }
+        & + strong {
+          display: block;
+          font-size: wRem(60);
+          line-height: wRem(80);
+          margin-top: wRem(40);
+        }
+      }
+      .info-list {
+        margin-top: wRem(160);
+        display: flex;
+        flex-wrap: wrap;
+        li {
+          width: 50%;
+          aspect-ratio: auto 1 / 1;
+          .text {
+            margin-left: wRem(80);
+            margin-top: wRem(260);
+            margin-bottom: wRem(80);
+            strong {
+              display: block;
+              font-size: wRem(26);
+              line-height: wRem(36);
+              &::before {
+                content: "";
+                display: block;
+                width: wRem(48);
+                height: wRem(48);
+                @include bgSize;
+                margin-bottom: wRem(25);
+              }
+            }
+            p {
+              margin-top: wRem(60);
+              font-size: wRem(18);
+              line-height: wRem(28);
+              & + p {
+                margin-top: wRem(20);
+              }
+            }
+          }
+          &:first-of-type {
+            background-color: #333;
+            .text {
+              strong,
+              p {
+                color: #fff;
+              }
+              strong {
+                &::before {
+                  background-image: url($recruitApply1);
+                }
+              }
+            }
+          }
+          &:last-of-type {
+            background-color: #f3f3f3;
+            .text {
+              strong {
+                &::before {
+                  background-image: url($recruitApply2);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+.apply {
+  width: 100%;
+  height: wRem(100);
+  position: fixed;
+  bottom: 0;
+  z-index: 13;
+  a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: $di9blue;
+    color: #fff;
+    text-align: center;
+    font-size: wRem(26);
+    line-height: wRem(100);
+    font-weight: 600;
+  }
+}
+@media screen and (max-width: 1280px) {
+  .recruit {
+    .inner {
+      .title-area {
+        .text-list {
+          & > li {
+            .welfare-list {
+              li {
+                width: calc(50% - wRem(15));
+                &:nth-child(n + 3) {
+                  margin-top: mRem(30);
+                }
+              }
+            }
+          }
+        }
+      }
+      .contents {
+        .info-list {
+          li {
+            .text {
+              margin-left: wRem(80);
+              margin-top: wRem(200);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: 750px) {
+  .recruit {
+    .inner {
+      .title-area {
+        .text-list {
+          margin-top: mRem(40);
+          & > li {
+            & > strong {
+              font-size: mRem(20);
+              line-height: mRem(28);
+              margin-bottom: mRem(20);
+            }
+            & > p {
+              font-size: mRem(14);
+              line-height: mRem(22);
+              margin-bottom: mRem(20);
+              &.middle {
+                font-size: mRem(16);
+                line-height: mRem(24);
+              }
+            }
+            & + li {
+              margin-top: mRem(80);
+            }
+            .welfare-list {
+              margin-top: mRem(40);
+              li {
+                & > strong {
+                  font-size: mRem(16);
+                  line-height: mRem(24);
+                  &::before {
+                    width: mRem(56);
+                    width: mRem(50);
+                    margin-bottom: mRem(20);
+                  }
+                }
+                & > p {
+                  margin-top: mRem(10);
+                  font-size: mRem(14);
+                  line-height: mRem(22);
+                }
+                &:nth-child(n + 3) {
+                  margin-top: mRem(40);
+                }
+              }
+            }
+          }
+        }
+      }
+      .contents {
+        margin-top: mRem(80);
+        .sub-title {
+          font-size: mRem(27);
+          line-height: mRem(36);
+          & + strong {
+            margin-top: mRem(20);
+            font-size: mRem(27);
+            line-height: mRem(36);
+          }
+        }
+        .info-list {
+          margin-top: mRem(80);
+          li {
+            width: 100%;
+            padding: mRem(30);
+            display: flex;
+            align-items: flex-end;
+            .text {
+              margin: 0;
+              strong {
+                font-size: mRem(16);
+                line-height: mRem(24);
+                &::before {
+                  width: mRem(30);
+                  height: mRem(30);
+                  margin-bottom: mRem(10);
+                }
+              }
+              p {
+                margin-top: mRem(30);
+                font-size: mRem(14);
+                line-height: mRem(22);
+                & + p {
+                  margin-top: mRem(10);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .apply {
+    height: mRem(70);
+    a {
+      font-size: mRem(20);
+      line-height: mRem(70);
+    }
+  }
+}

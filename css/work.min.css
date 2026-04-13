@@ -1,0 +1,137 @@
+main .sub.work {
+  padding: 16.6666666667rem 0 13.8888888889rem;
+}
+main .sub.work .inner .contents {
+  margin-top: 4.4444444444rem;
+}
+main .sub.work .inner .contents ul {
+  width: 100%;
+  overflow: hidden;
+}
+main .sub.work .inner .contents ul li {
+  width: calc(50% - 2.2222222222rem);
+  float: left;
+  height: -webkit-fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+main .sub.work .inner .contents ul li .img {
+  width: 100%;
+  line-height: 0;
+}
+main .sub.work .inner .contents ul li .img img {
+  width: 100%;
+}
+main .sub.work .inner .contents ul li .text {
+  margin-top: 3.3333333333rem;
+}
+main .sub.work .inner .contents ul li .text strong {
+  display: block;
+  font-size: 2.2222222222rem;
+  line-height: 3rem;
+}
+main .sub.work .inner .contents ul li .text p {
+  margin-top: 1.6666666667rem;
+  font-size: 1rem;
+  line-height: 1.5555555556rem;
+}
+main .sub.work .inner .contents ul li .text a {
+  display: inline-block;
+  margin-top: 2.7777777778rem;
+  font-size: 1rem;
+  line-height: 1.5555555556rem;
+  position: relative;
+}
+main .sub.work .inner .contents ul li .text a::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: #202020;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+main .sub.work .inner .contents ul li + li {
+  margin-top: 11.1111111111rem;
+}
+main .sub.work .inner .contents ul li:nth-child(2) {
+  margin-top: 8.3333333333rem;
+}
+main .sub.work .inner .contents ul li:nth-child(2n) {
+  float: right;
+}
+main .sub.work .inner .contents ul li.full {
+  position: relative;
+}
+main .sub.work .inner .contents ul li.full .text {
+  margin-top: 0;
+  position: absolute;
+  width: calc(100% - 7.7777777778rem);
+  height: calc(100% - 7.7777777778rem);
+  left: 3.8888888889rem;
+  top: 3.8888888889rem;
+}
+main .sub.work .inner .contents ul li.full .text strong,
+main .sub.work .inner .contents ul li.full .text p,
+main .sub.work .inner .contents ul li.full .text a {
+  color: #fff;
+}
+main .sub.work .inner .contents ul li.full .text a {
+  margin-top: 0;
+  position: absolute;
+  bottom: 0;
+}
+main .sub.work .inner .contents ul li.full .text a::after {
+  background-color: #fff;
+}
+
+@media screen and (max-width: 750px) {
+  main .sub.work {
+    padding: 10rem 0 9.2857142857rem;
+  }
+  main .sub.work .inner .contents {
+    margin-top: 2.8571428571rem;
+  }
+  main .sub.work .inner .contents ul li {
+    width: 100%;
+    float: none;
+  }
+  main .sub.work .inner .contents ul li .text {
+    margin-top: 2.1428571429rem;
+    padding-right: 1.7142857143rem;
+  }
+  main .sub.work .inner .contents ul li .text strong {
+    font-size: 1.4285714286rem;
+    line-height: 2rem;
+  }
+  main .sub.work .inner .contents ul li .text p {
+    margin-top: 1.4285714286rem;
+    font-size: 1rem;
+    line-height: 1.5714285714rem;
+  }
+  main .sub.work .inner .contents ul li .text a {
+    margin-top: 2.8571428571rem;
+    font-size: 1rem;
+    line-height: 1.5714285714rem;
+  }
+  main .sub.work .inner .contents ul li + li {
+    margin-top: 5.7142857143rem;
+  }
+  main .sub.work .inner .contents ul li:nth-child(2) {
+    margin-top: 5.7142857143rem;
+  }
+  main .sub.work .inner .contents ul li:nth-child(2n) {
+    float: none;
+  }
+  main .sub.work .inner .contents ul li.full .text {
+    width: calc(100% - 4.2857142857rem);
+    height: calc(100% - 4.2857142857rem);
+    left: 2.1428571429rem;
+    top: 2.1428571429rem;
+  }
+  main .sub.work .inner .contents ul li:last-of-type {
+    padding-bottom: 2.8571428571rem;
+    border-bottom: 1px solid #e0e0e0;
+  }
+}

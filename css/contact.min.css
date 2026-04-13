@@ -1,0 +1,211 @@
+.contact .inner .title-area .text-list {
+  margin-top: 4.4444444444rem;
+}
+.contact .inner .title-area .text-list > li > strong {
+  display: block;
+  font-size: 2.2222222222rem;
+  line-height: 3rem;
+  margin-bottom: 1.6666666667rem;
+  word-break: keep-all;
+}
+.contact .inner .title-area .text-list > li > p {
+  margin-bottom: 1.6666666667rem;
+  font-size: 1rem;
+  line-height: 1.5555555556rem;
+  word-break: keep-all;
+}
+.contact .inner .title-area .text-list > li > p:last-of-type {
+  margin-bottom: 0;
+}
+.contact .inner .title-area .text-list > li + li {
+  margin-top: 4.4444444444rem;
+}
+.contact .inner .contents {
+  margin-top: 8.8888888889rem;
+}
+.contact .inner .contents .sub-title-area a .sub-title span {
+  font-size: 2.7777777778rem;
+  line-height: 4.4444444444rem;
+  vertical-align: middle;
+}
+.contact .inner .contents .sub-title-area a .sub-title::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 4.5555555556rem;
+  height: 4.5555555556rem;
+  margin-left: 1.3333333333rem;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  background-image: url("/img/contact_icon_map.png");
+}
+.contact .inner .contents .sub-title-area ul {
+  margin-top: 2.2222222222rem;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.contact .inner .contents .sub-title-area ul li {
+  font-weight: 600;
+  font-size: 1.4444444444rem;
+  line-height: 2rem;
+}
+.contact .inner .contents .sub-title-area ul li + li {
+  margin-left: 5.5555555556rem;
+}
+.contact .inner .contents .info-title {
+  margin-top: 8.8888888889rem;
+  font-size: 2.2222222222rem;
+  line-height: 3rem;
+}
+.contact .inner .contents .info-list {
+  margin-top: 1.6666666667rem;
+  background-color: #f8f9f9;
+  padding: 70px;
+}
+.contact .inner .contents .info-list li strong {
+  font-size: 1.4444444444rem;
+  line-height: 2rem;
+}
+.contact .inner .contents .info-list li p {
+  margin-top: 1.1111111111rem;
+  font-size: 1rem;
+  line-height: 1.5555555556rem;
+}
+.contact .inner .contents .info-list li .subway {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  margin-top: 1.1111111111rem;
+}
+.contact .inner .contents .info-list li .subway li {
+  margin-top: 0;
+  font-size: 1rem;
+  line-height: 1.5555555556rem;
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  padding-left: 1.7222222222rem;
+}
+.contact .inner .contents .info-list li .subway li::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 1.3333333333rem;
+  height: 1.3333333333rem;
+  border-radius: 100%;
+  text-align: center;
+  font-size: 0.8888888889rem;
+  line-height: 1.4444444444rem;
+  font-weight: 700;
+  color: #fff;
+}
+.contact .inner .contents .info-list li .subway li.two::before {
+  content: "2";
+  background-color: #60b256;
+}
+.contact .inner .contents .info-list li .subway li.six::before {
+  content: "6";
+  background-color: #a85623;
+}
+.contact .inner .contents .info-list li .subway li + li {
+  margin-left: 2.2222222222rem;
+}
+.contact .inner .contents .info-list li + li {
+  margin-top: 3.1111111111rem;
+}
+
+@media screen and (max-width: 750px) {
+  .contact .inner .title-area {
+    padding-right: 1.7142857143rem;
+  }
+  .contact .inner .title-area .text-list {
+    margin-top: 2.8571428571rem;
+  }
+  .contact .inner .title-area .text-list > li > strong {
+    font-size: 1.4285714286rem;
+    line-height: 2rem;
+    margin-bottom: 1.4285714286rem;
+  }
+  .contact .inner .title-area .text-list > li > p {
+    font-size: 1rem;
+    line-height: 1.5714285714rem;
+    margin-bottom: 1.4285714286rem;
+  }
+  .contact .inner .title-area .text-list > li > p.middle {
+    font-size: 1.1428571429rem;
+    line-height: 1.7142857143rem;
+  }
+  .contact .inner .title-area .text-list > li + li {
+    margin-top: 2.8571428571rem;
+  }
+  .contact .inner .contents {
+    margin-top: 5.7142857143rem;
+  }
+  .contact .inner .contents .sub-title-area {
+    padding-right: 1.7142857143rem;
+  }
+  .contact .inner .contents .sub-title-area a .sub-title span {
+    font-size: 1.9285714286rem;
+    line-height: 2.5714285714rem;
+  }
+  .contact .inner .contents .sub-title-area a .sub-title::after {
+    width: 2.9285714286rem;
+    height: 2.9285714286rem;
+  }
+  .contact .inner .contents .sub-title-area ul {
+    margin-top: 1.7142857143rem;
+  }
+  .contact .inner .contents .sub-title-area ul li {
+    font-size: 1.1428571429rem;
+    line-height: 1.7142857143rem;
+  }
+  .contact .inner .contents .sub-title-area ul li + li {
+    margin-left: 1.4285714286rem;
+  }
+  .contact .inner .contents .info-title {
+    margin-top: 5.7142857143rem;
+    font-size: 1.4285714286rem;
+    line-height: 2rem;
+  }
+  .contact .inner .contents .info-list {
+    margin-top: 1.4285714286rem;
+    padding: 2.1428571429rem;
+  }
+  .contact .inner .contents .info-list li strong {
+    font-size: 1.1428571429rem;
+    line-height: 1.7142857143rem;
+  }
+  .contact .inner .contents .info-list li p {
+    margin-top: 0.7142857143rem;
+    font-size: 1rem;
+    line-height: 1.5714285714rem;
+  }
+  .contact .inner .contents .info-list li + li {
+    margin-top: 2.1428571429rem;
+  }
+  .contact .inner .contents .info-list li .subway {
+    display: block;
+  }
+  .contact .inner .contents .info-list li .subway li {
+    font-size: 1rem;
+    line-height: normal;
+    padding-left: 2.2142857143rem;
+  }
+  .contact .inner .contents .info-list li .subway li + li {
+    margin-left: 0;
+    margin-top: 1.1428571429rem;
+  }
+  .contact .inner .contents .info-list li .subway li::before {
+    width: 1.7142857143rem;
+    height: 1.7142857143rem;
+    line-height: 1.8571428571rem;
+    font-size: 1.1428571429rem;
+  }
+}

@@ -1,0 +1,592 @@
+@import "_mixin";
+@import "_variable";
+@import "_svg";
+
+.loader {
+  opacity: 0;
+  position: absolute;
+  background-color: #00c0e8;
+  width: 100vw;
+  height: 100vh;
+  z-index: 15;
+  transition: opacity 0.5s ease-out;
+  .logo {
+    @include svgMask($di9, $white);
+    width: 210px;
+    height: 108px;
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .loading-bar {
+    position: relative;
+    top: calc(50% + 20px);
+    width: 100%;
+    height: 5px;
+    &::before {
+      content: "";
+      position: absolute;
+      background-color: #fff;
+      top: 0px;
+      left: 0px;
+      height: 5px;
+      width: 0px;
+      z-index: 0;
+      opacity: 1;
+      -webkit-transform-origin: 100% 0%;
+      transform-origin: 100% 0%;
+      -webkit-animation: loader4 1.5s ease-out;
+      animation: loader4 1.5s ease-out;
+    }
+  }
+  &.active {
+    opacity: 1;
+  }
+}
+@-webkit-keyframes loader4 {
+  0% {
+    width: 0px;
+  }
+  70% {
+    width: 100%;
+    opacity: 1;
+  }
+  90% {
+    opacity: 0;
+    width: 100%;
+  }
+  100% {
+    opacity: 0;
+    width: 0px;
+  }
+}
+@keyframes loader4 {
+  0% {
+    width: 0px;
+  }
+  70% {
+    width: 100%;
+    opacity: 1;
+  }
+  90% {
+    opacity: 0;
+    width: 100%;
+  }
+  100% {
+    opacity: 0;
+    width: 0px;
+  }
+}
+.main-wrap {
+  width: 100%;
+  height: 100vh;
+  background: $black;
+  position: relative;
+  overflow: hidden;
+
+  header {
+    position: absolute;
+    nav {
+      background-color: transparent;
+    }
+  }
+
+  main {
+    width: 100%;
+    height: 100%;
+    .main {
+      width: 100%;
+      height: 100%;
+      .swiper {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        .swiper-wrapper {
+          .swiper-slide {
+            width: 100%;
+            height: 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+            .main-contents-text {
+              position: absolute;
+              left: wRem(320);
+              top: wRem(302);
+              text-align: left;
+              word-break: keep-all;
+              .title {
+                font-weight: 700;
+                font-size: wRem(100);
+                line-height: wRem(120);
+                color: $white;
+              }
+              .sub-title {
+                font-weight: 400;
+                font-size: wRem(40);
+                // 240219 수정
+                // line-height: wRem(54);
+                color: $white;
+                margin-top: wRem(40);
+              }
+              .text {
+                font-weight: 400;
+                font-size: wRem(18);
+                line-height: wRem(28);
+                color: $white;
+                margin-top: wRem(20);
+              }
+            }
+            &.black {
+              .main-contents-text {
+                .title,
+                .sub-title,
+                .text {
+                  color: $black;
+                }
+              }
+            }
+            &.ssg1 {
+              background-image: url("/img/main_bg_01.jpg");
+            }
+            &.woori {
+              background-image: url("/img/main_bg_02.jpg");
+            }
+            &.shbk1 {
+              background-image: url("/img/main_bg_03.jpg");
+            }
+            &.shbk2 {
+              background-image: url("/img/main_bg_04.jpg");
+            }
+            &.emrt1 {
+              background-image: url("/img/main_bg_05.jpg");
+            }
+            &.emrt2 {
+              background-image: url("/img/main_bg_06.jpg");
+            }
+            &.daor {
+              background-image: url("/img/main_bg_07.jpg");
+            }
+            &.shbk3 {
+              background-image: url("/img/main_bg_08.jpg");
+            }
+            &.shbk4 {
+              background-image: url("/img/main_bg_09.jpg");
+            }
+            &.shbk5 {
+              background-image: url("/img/main_bg_10.jpg");
+            }
+            &.olvy {
+              background-image: url("/img/main_bg_11.jpg");
+            }
+            &.ssg2 {
+              background-image: url("/img/main_bg_12.jpg");
+            }
+            &.hsdk {
+              background-image: url("/img/main_bg_13.jpg");
+            }
+            &.ssg3 {
+              background-image: url("/img/main_bg_14.jpg");
+            }
+            &.lths {
+              background-image: url("/img/main_bg_15.jpg");
+            }
+            &.sbib {
+              background-image: url("/img/main_bg_16.jpg");
+            }
+          }
+        }
+        .swipe-effect {
+          display: block;
+          width: 150%;
+          height: 100%;
+          background-color: $black;
+          position: absolute;
+          right: -150%;
+          top: 0;
+          z-index: 10;
+          &.play-next {
+            animation: 1.1s swipeProgressNext ease-out;
+          }
+          &.play-prev {
+            animation: 1.1s swipeProgressPrev ease-out;
+          }
+        }
+        .swiper-pagination {
+          position: absolute;
+          left: wRem(320);
+          top: 776px;
+          width: wRem(302);
+          height: wRem(1);
+          display: flex;
+          justify-content: space-between;
+          z-index: 2;
+          background-color: rgba(255, 255, 255, 0.3);
+          .swiper-pagination-progressbar-fill {
+            background-color: #fff;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            transform: scale(0);
+            transform-origin: left top;
+          }
+          &.black {
+            background-color: rgba(32, 32, 32, 0.3);
+            .swiper-pagination-progressbar-fill {
+              background-color: $black;
+            }
+          }
+        }
+      }
+      .main-mouse {
+        width: wRem(68);
+        height: wRem(40);
+        position: absolute;
+        left: 50%;
+        bottom: wRem(50);
+        transform: translateX(-50%);
+        @include svgMask($mouseWheel, #fff);
+        z-index: 2;
+        transition: background-color 0.5s;
+        &.play {
+          animation: 1s mouseIconChange ease-out infinite;
+        }
+        &.black {
+          background-color: #202020;
+        }
+      }
+      .main-loading-bar {
+        width: 100%;
+        height: 6px;
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        background-color: rgba(255, 255, 255, 0.3);
+        z-index: 2;
+        transition: background-color 0.5s;
+        .progress {
+          width: 0;
+          height: 100%;
+          background-color: #fff;
+          transition: background-color 0.5s;
+          &.play {
+            animation: 5s loadingProgress linear;
+          }
+        }
+        &.black {
+          background-color: rgba(0, 0, 0, 0.3);
+          .progress {
+            background-color: #202020;
+          }
+        }
+      }
+    }
+  }
+
+  footer {
+    .copy {
+      display: none;
+    }
+  }
+}
+
+@keyframes loadingProgress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+@keyframes swipeProgressNext {
+  0% {
+    right: -150%;
+  }
+  50% {
+    right: 0%;
+  }
+  100% {
+    right: 150%;
+  }
+}
+@keyframes swipeProgressPrev {
+  0% {
+    left: -150%;
+  }
+  50% {
+    left: 0%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+@keyframes mouseIconChange {
+  0% {
+    mask-image: url($mouseWheel);
+    -webkit-mask-image: url($mouseWheel);
+  }
+  100% {
+    mask-image: url($mouseWheelActive);
+    -webkit-mask-image: url($mouseWheelActive);
+  }
+}
+/* main 1920 / 1536 / 1280 사이즈 수정 */
+@media screen and (max-width: 1920px) {
+  .main-wrap {
+    main {
+      .main {
+        .swiper {
+          .swiper-wrapper {
+            .swiper-slide {
+              .main-contents-text {
+                left: wRem(320);
+                top: wRem(302);
+                .title { font-size: wRem(100); }
+                .sub-title { font-size: wRem(40); margin-top: wRem(40); }
+                .text { font-size: wRem(18); margin-top: wRem(20); line-height: wRem(28); }
+              }
+            }
+          }
+          .swiper-pagination {
+            top: wRem(776); left: wRem(320); width: wRem(302);
+          }
+        }
+        .main-mouse {
+          width: wRem(68); height: wRem(40);
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: 1600px) {
+  .main-wrap {
+    main {
+      .main {
+        .swiper {
+          .swiper-pagination {
+            top: wRem(610);
+          }
+          .swiper-wrapper {
+            .swiper-slide {
+              .main-contents-text {
+                top: wRem(240);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+/* main 1920 / 1536 / 1280 사이즈 수정 */
+@media screen and (max-width: 1536px) {
+  .main-wrap {
+    main {
+      .main {
+        .swiper {
+          .swiper-wrapper {
+            .swiper-slide {
+              .main-contents-text {
+                left: wRem(256);
+                top: wRem(241);
+                .title { font-size: wRem(80); }
+                .sub-title { font-size: wRem(32); margin-top: wRem(32); }
+                .text { font-size: wRem(16); margin-top: wRem(16); line-height: wRem(22.5); }
+              }
+            }
+          }
+          .swiper-pagination {
+            top: wRem(620); left: wRem(256); width: wRem(256);
+          }
+        }
+        .main-mouse {
+          width: wRem(60); height: wRem(36);
+        }
+      }
+    }
+  }
+}
+/* main 1920 / 1536 / 1280 사이즈 수정 */
+@media screen and (max-width: 1280px) {
+  .main-wrap {
+    main {
+      .main {
+        .swiper {
+          // 240220 수정
+          // .swiper-pagination {
+          //   left: wRem(48);
+          //   top: wRem(510);
+          // }
+          // .swiper-wrapper {
+          //   .swiper-slide {
+          //     .main-contents-text {
+          //       left: wRem(48);
+          //       top: wRem(240);
+          //     }
+          //   }
+          // }
+          .swiper-wrapper {
+            .swiper-slide {
+              .main-contents-text {
+                left: wRem(52);
+                top: wRem(201);
+                .title { font-size: wRem(60); }
+                .sub-title { font-size: wRem(28); margin-top: wRem(26); }
+                .text { font-size: wRem(14); margin-top: wRem(14); line-height: wRem(18.5); }
+              }
+            }
+          }
+          .swiper-pagination {
+            top: wRem(517); left: wRem(52); width: wRem(213);
+          }
+          .swiper-wrapper {
+            .swiper-slide {
+              background-position: center bottom;
+              &.ssg1 {
+                background-position: center top;
+              }
+              &.shbk1 {
+                background-position: center top;
+              }
+              &.shbk2 {
+                background-position: center top;
+              }
+            }
+          }
+        }
+        .main-mouse {
+          width: wRem(54); height: wRem(32);
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: 750px) {
+  .loader {
+    .logo {
+      width: mRem(105);
+      height: mRem(54);
+    }
+  }
+  .main-wrap {
+    main {
+      .main {
+        .swiper {
+          .swiper-pagination {
+            width: mRem(192);
+            left: mRem(20);
+            top: mRem(510);
+          }
+          .swipe-effect {
+            // 240220 수정
+            // &.play-next {
+              //   animation: 0.6s swipeProgressNext ease-out;
+              // }
+              // &.play-prev {
+                //   animation: 0.6s swipeProgressPrev ease-out;
+                // }
+                display: none;
+          }
+          .swiper-wrapper {
+            .swiper-slide {
+              &.ssg1 {
+                background-image: url("/img/main_bg_01_m.png");
+              }
+              &.woori {
+                background-image: url("/img/main_bg_02_m.png");
+              }
+              &.shbk1 {
+                background-image: url("/img/main_bg_03_m.png");
+              }
+              &.shbk2 {
+                background-image: url("/img/main_bg_04_m.png");
+              }
+              &.emrt1 {
+                background-image: url("/img/main_bg_05_m.png");
+              }
+              &.emrt2 {
+                background-image: url("/img/main_bg_06_m.png");
+              }
+              &.daor {
+                background-image: url("/img/main_bg_07_m.png");
+              }
+              &.shbk3 {
+                background-image: url("/img/main_bg_08_m.png");
+              }
+              &.shbk4 {
+                background-image: url("/img/main_bg_09_m.png");
+              }
+              &.shbk5 {
+                background-image: url("/img/main_bg_10_m.png");
+              }
+              &.olvy {
+                background-image: url("/img/main_bg_11_m.png");
+              }
+              &.ssg2 {
+                background-image: url("/img/main_bg_12_m.png");
+              }
+              &.hsdk {
+                background-image: url("/img/main_bg_13_m.png");
+              }
+              &.ssg3 {
+                background-image: url("/img/main_bg_14_m.png");
+              }
+              &.lths {
+                background-image: url("/img/main_bg_15_m.png");
+              }
+              &.sbib {
+                background-image: url("/img/main_bg_16_m.png");
+              }
+              .main-contents-text {
+                top: mRem(160);
+                left: mRem(20);
+                // 240220 수정
+                // width: calc(100% - mRem(80));
+                width: calc(100% - mRem(40));
+                .title {
+                  font-size: mRem(36);
+                  line-height: mRem(36);
+                }
+                .sub-title {
+                  margin-top: mRem(40);
+                  font-size: mRem(20);
+                  // 240219 수정
+                  // line-height: mRem(28);
+                }
+                .text {
+                  margin-top: mRem(14);
+                  font-size: mRem(14);
+                  line-height: mRem(22);
+                }
+              }
+            }
+          }
+        }
+        .main-loading-bar {
+          height: 2px;
+        }
+        .main-mouse {
+          display: none;
+        }
+      }
+    }
+
+    footer {
+      .footer-menu {
+        .company-brief-btn {
+          width: auto;
+          padding-right: mRem(34);
+          span {
+            display: block;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+

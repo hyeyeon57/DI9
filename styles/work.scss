@@ -1,0 +1,155 @@
+@import "_mixin";
+@import "_variable";
+@import "_svg";
+
+main {
+  .sub {
+    &.work {
+      // 240220 수정
+      padding: wRem(300) 0 wRem(250);
+      .inner {
+        .contents {
+          margin-top: wRem(80);
+          ul {
+            width: 100%;
+            overflow: hidden;
+            li {
+              width: calc(50% - wRem(40));
+              float: left;
+              height: fit-content;
+              .img {
+                width: 100%;
+                line-height: 0;
+                img {
+                  width: 100%;
+                }
+              }
+              .text {
+                margin-top: wRem(60);
+                strong {
+                  display: block;
+                  font-size: wRem(40);
+                  line-height: wRem(54);
+                }
+                p {
+                  margin-top: wRem(30);
+                  font-size: wRem(18);
+                  line-height: wRem(28);
+                }
+                a {
+                  display: inline-block;
+                  margin-top: wRem(50);
+                  font-size: wRem(18);
+                  line-height: wRem(28);
+                  position: relative;
+                  &::after {
+                    content: "";
+                    display: block;
+                    width: 100%;
+                    height: 1px;
+                    background-color: #202020;
+                    position: absolute;
+                    left: 0;
+                    bottom: 0;
+                  }
+                }
+              }
+              & + li {
+                margin-top: wRem(200);
+              }
+              &:nth-child(2) {
+                margin-top: wRem(150);
+              }
+              &:nth-child(2n) {
+                float: right;
+              }
+              &.full {
+                position: relative;
+                .text {
+                  margin-top: 0;
+                  position: absolute;
+                  width: calc(100% - wRem(140));
+                  height: calc(100% - wRem(140));
+                  left: wRem(70);
+                  top: wRem(70);
+                  strong,
+                  p,
+                  a {
+                    color: #fff;
+                  }
+                  a {
+                    margin-top: 0;
+                    position: absolute;
+                    bottom: 0;
+                    &::after {
+                      background-color: #fff;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 750px) {
+  main {
+    .sub {
+      &.work {
+        padding: mRem(140) 0 mRem(130);
+        .inner {
+          .contents {
+            margin-top: mRem(40);
+            ul {
+              li {
+                width: 100%;
+                float: none;
+                .text {
+                  margin-top: mRem(30); padding-right: mRem(24);
+                  strong {
+                    font-size: mRem(20);
+                    line-height: mRem(28);
+                  }
+                  p {
+                    margin-top: mRem(20);
+                    font-size: mRem(14);
+                    line-height: mRem(22);
+                  }
+                  a {
+                    margin-top: mRem(40);
+                    font-size: mRem(14);
+                    line-height: mRem(22);
+                  }
+                }
+                & + li {
+                  margin-top: mRem(80);
+                }
+                &:nth-child(2) {
+                  margin-top: mRem(80);
+                }
+                &:nth-child(2n) {
+                  float: none;
+                }
+                &.full {
+                  .text {
+                    width: calc(100% - mRem(60));
+                    height: calc(100% - mRem(60));
+                    left: mRem(30);
+                    top: mRem(30);
+                  }
+                }
+                &:last-of-type {
+                  padding-bottom: mRem(40);
+                  border-bottom: 1px solid #e0e0e0;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

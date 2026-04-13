@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>di9 | Digital Design Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      window.FontAwesomeConfig = { autoReplaceSvg: "nest" };
+    </script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            colors: {
+              "di9-cyan": "#00bbf0",
+              "di9-dark": "#0a0a0a",
+              "di9-gray": "#1a1a1a",
+              "di9-light": "#f5f5f5",
+            },
+            animation: {
+              blob: "blob 7s infinite",
+              "fade-in-up": "fadeInUp 1s ease-out forwards",
+              marquee: "marquee 25s linear infinite",
+            },
+            keyframes: {
+              blob: {
+                "0%": { transform: "translate(0px, 0px) scale(1)" },
+                "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+                "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+                "100%": { transform: "translate(0px, 0px) scale(1)" },
+              },
+              fadeInUp: {
+                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              marquee: {
+                "0%": { transform: "translateX(0%)" },
+                "100%": { transform: "translateX(-100%)" },
+              },
+              slideDown: {
+                "0%": { transform: "translateY(-100%)" },
+                "100%": { transform: "translateY(100%)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      ::-webkit-scrollbar {
+        display: none;
+      }
+
+      body {
+        background-color: #0a0a0a;
+        color: #f5f5f5;
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      body.is-touch-device {
+        cursor: auto;
+      }
+
+      body.is-touch-device .cursor-dot,
+      body.is-touch-device .cursor-outline {
+        display: none;
+      }
+
+      .cursor-dot {
+        width: 8px;
+        height: 8px;
+        background-color: #00bbf0;
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9999;
+        transition: width 0.2s, height 0.2s, background-color 0.2s;
+      }
+
+      .cursor-outline {
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(0, 187, 240, 0.5);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9998;
+        transition: width 0.2s, height 0.2s, background-color 0.2s,
+          border-color 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: 600;
+        color: transparent;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .noise {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 40;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      .project-card {
+        overflow: hidden;
+      }
+
+      .project-card img {
+        transition: transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+
+      .project-card:hover img {
+        transform: scale(1.05);
+      }
+
+      .project-overlay {
+        background: linear-gradient(
+          to top,
+          rgba(10, 10, 10, 0.9) 0%,
+          rgba(10, 10, 10, 0) 100%
+        );
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .project-card:hover .project-overlay {
+        opacity: 1;
+      }
+
+      .project-content {
+        transform: translateY(20px);
+        opacity: 0;
+        transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+
+      .project-card:hover .project-content {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .hero-section {
+        height: 300vh;
+      }
+
+      .sticky-container {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .scene {
+        transition: opacity 0.8s ease;
+      }
+
+      .scene.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .scene.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .mobile-nav {
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .mobile-nav.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .animation-delay-2000 {
+        animation-delay: 2s;
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-di9-cyan selection:text-white">
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+    <div class="noise"></div>
+
+    <header
+      id="header"
+      class="fixed left-0 top-0 z-50 flex w-full items-center justify-between px-8 py-6 transition-all duration-300 md:px-10 lg:px-12"
+    >
+      <a
+        href="#hero"
+        class="hover-target text-4xl font-bold tracking-tighter text-white transition-colors hover:text-di9-cyan"
+        data-cursor-text="home"
+        >di9</a
+      >
+      <nav class="hidden gap-8 text-sm font-medium tracking-widest text-white/80 md:flex">
+        <a
+          href="#work"
+          class="hover-target transition-colors hover:text-white"
+          data-cursor-text="work"
+          >WORK</a
+        >
+        <a
+          href="#about"
+          class="hover-target transition-colors hover:text-white"
+          data-cursor-text="about"
+          >ABOUT</a
+        >
+        <a
+          href="#contact"
+          class="hover-target transition-colors hover:text-white"
+          data-cursor-text="contact"
+          >CONTACT</a
+        >
+      </nav>
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="hover-target text-2xl text-white md:hidden"
+        data-cursor-text="menu"
+        aria-label="Toggle menu"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </header>
+
+    <nav
+      id="mobile-nav"
+      class="mobile-nav fixed left-4 right-4 top-20 z-50 rounded-2xl border border-white/10 bg-black/80 p-6 backdrop-blur transition-all duration-300 md:hidden"
+    >
+      <ul class="space-y-4 text-sm tracking-widest text-white/90">
+        <li><a href="#work" class="mobile-nav-link">WORK</a></li>
+        <li><a href="#about" class="mobile-nav-link">ABOUT</a></li>
+        <li><a href="#contact" class="mobile-nav-link">CONTACT</a></li>
+      </ul>
+    </nav>
+
+    <main id="main">
+      <section id="hero" class="hero-section relative">
+        <div
+          class="sticky-container flex flex-col items-center justify-center bg-di9-cyan"
+        >
+          <div
+            class="absolute left-1/4 top-1/4 h-96 w-96 animate-blob rounded-full bg-white/10 opacity-50 mix-blend-overlay blur-3xl filter"
+          ></div>
+          <div
+            class="animation-delay-2000 absolute bottom-1/4 right-1/4 h-[500px] w-[500px] animate-blob rounded-full bg-black/10 opacity-50 mix-blend-overlay blur-3xl filter"
+          ></div>
+
+          <div
+            class="relative z-10 flex h-full w-full max-w-7xl flex-col items-center justify-center px-4 text-center"
+            id="hero-content"
+          >
+            <div
+              class="scene is-visible absolute inset-0 flex items-center justify-center"
+              id="scene-1"
+            >
+              <h1
+                class="text-6xl font-bold uppercase leading-none tracking-tighter text-white md:text-8xl lg:text-[10rem]"
+              >
+                design that <br /><span
+                  class="text-transparent"
+                  style="-webkit-text-stroke: 2px white"
+                  >moves</span
+                >
+                people
+              </h1>
+            </div>
+
+            <div
+              class="scene is-hidden absolute inset-0 flex items-center justify-center"
+              id="scene-2"
+            >
+              <h1
+                class="text-6xl font-bold uppercase leading-none tracking-tighter text-white md:text-8xl lg:text-[9rem]"
+              >
+                ideas that <br /><span
+                  class="font-serif text-white/90"
+                  style="font-style: italic; font-weight: 400"
+                  >shape</span
+                >
+                experience
+              </h1>
+            </div>
+
+            <div
+              class="scene is-hidden absolute inset-0 flex items-center justify-center"
+              id="scene-3"
+            >
+              <div class="flex items-baseline justify-center gap-4 md:gap-8">
+                <span
+                  class="translate-y-20 text-[12rem] font-bold leading-none tracking-tighter text-white opacity-0 transition-all duration-700 md:text-[20rem]"
+                  id="scene-3-number"
+                  >9</span
+                >
+                <h1
+                  class="translate-x-20 text-left text-4xl font-bold uppercase tracking-tighter text-white opacity-0 transition-all delay-150 duration-700 md:text-6xl lg:text-7xl"
+                  id="scene-3-text"
+                >
+                  steps ahead <br />in communication
+                </h1>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="absolute bottom-12 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 opacity-70"
+          >
+            <span class="text-xs font-medium uppercase tracking-widest text-white"
+              >Scroll to explore</span
+            >
+            <div class="relative h-12 w-[1px] overflow-hidden bg-white/30">
+              <div
+                class="absolute left-0 top-0 h-full w-full animate-[slideDown_1.5s_ease-in-out_infinite] bg-white"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="work"
+        class="bg-white py-24 text-gray-900"
+      >
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mb-12 flex items-end justify-between border-b border-gray-200 pb-4">
+            <div>
+              <h2 class="mb-2 text-3xl font-bold text-gray-900">Latest Projects</h2>
+              <p class="text-sm text-gray-500">Filter By Category</p>
+            </div>
+            <a
+              href="#"
+              class="text-sm text-gray-600 transition-colors hover:text-primary"
+            >
+              All View <i class="fa-solid fa-chevron-right ml-1 text-xs"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+            <article class="md:col-span-6 flex flex-col">
+              <a href="#" class="block hover-target" data-cursor-text="view">
+                <div class="mb-4 h-[400px] w-full bg-gray-200">
+                  <img
+                    class="h-full w-full object-cover"
+                    src="/img/work_item_01.png"
+                    alt="신세계 채용 UX/UI 리뉴얼"
+                  />
+                </div>
+                <p class="mb-2 text-xs text-gray-500">Nov 24, 2024</p>
+                <h3 class="text-2xl font-bold leading-snug text-gray-900">
+                  신세계 채용 UX/UI 리뉴얼
+                </h3>
+              </a>
+            </article>
+
+            <div class="md:col-span-3 flex flex-col space-y-8">
+              <article>
+                <a href="#" class="block hover-target" data-cursor-text="view">
+                  <div class="mb-4 h-[200px] w-full bg-primary">
+                    <img
+                      class="h-full w-full object-cover opacity-85 mix-blend-multiply"
+                      src="/img/work_item_02.png"
+                      alt="우리은행 글로벌 뱅킹 서비스 구축"
+                    />
+                  </div>
+                  <p class="mb-2 text-xs text-gray-500">Nov 24, 2023</p>
+                  <h3 class="text-xl font-bold leading-snug text-gray-900">
+                    우리은행 글로벌 뱅킹 서비스 구축
+                  </h3>
+                </a>
+              </article>
+
+              <article>
+                <a href="#" class="block hover-target" data-cursor-text="view">
+                  <div class="mb-4 h-[200px] w-full bg-primary">
+                    <img
+                      class="h-full w-full object-cover opacity-85 mix-blend-multiply"
+                      src="/img/work_item_03.png"
+                      alt="신한은행 SOL/SOL Biz App 소호메이트 구축"
+                    />
+                  </div>
+                  <p class="mb-2 text-xs text-gray-500">Nov 24, 2023</p>
+                  <h3 class="text-xl font-bold leading-snug text-gray-900">
+                    신한은행 SOL/SOL Biz App 소호메이트 구축
+                  </h3>
+                </a>
+              </article>
+            </div>
+
+            <article class="md:col-span-3 mt-0 md:mt-16">
+              <a href="#" class="block hover-target" data-cursor-text="view">
+                <div class="mb-4 h-[200px] w-full bg-primary">
+                  <img
+                    class="h-full w-full object-cover opacity-85 mix-blend-multiply"
+                    src="/img/work_item_04.png"
+                    alt="신한은행 땡겨요 사장님 라운지 Web/App 구축"
+                  />
+                </div>
+                <p class="mb-2 text-xs text-gray-500">Dec 12, 2024</p>
+                <h3 class="text-xl font-bold leading-snug text-gray-900">
+                  신한은행 땡겨요 사장님 라운지 Web/App 구축
+                </h3>
+              </a>
+            </article>
+
+            <article class="md:col-span-6 mt-12 flex flex-col">
+              <a href="#" class="block hover-target" data-cursor-text="view">
+                <div class="mb-4 h-[400px] w-full bg-gray-200">
+                  <img
+                    class="h-full w-full object-cover"
+                    src="/img/work_item_05.png"
+                    alt="이마트 EV클럽 서비스 구축"
+                  />
+                </div>
+                <p class="mb-2 text-xs text-gray-500">Mar 24, 2024</p>
+                <h3 class="text-2xl font-bold leading-snug text-gray-900">
+                  이마트 EV클럽 서비스 구축
+                </h3>
+              </a>
+            </article>
+
+            <div class="md:col-span-3 mt-12 flex flex-col space-y-8">
+              <article>
+                <a href="#" class="block hover-target" data-cursor-text="view">
+                  <div class="mb-4 h-[200px] w-full bg-primary">
+                    <img
+                      class="h-full w-full object-cover opacity-85 mix-blend-multiply"
+                      src="/img/work_item_06.png"
+                      alt="이지샵 App 서비스 구축, 유지운영"
+                    />
+                  </div>
+                  <p class="mb-2 text-xs text-gray-500">Jun 24, 2024</p>
+                  <h3 class="text-xl font-bold leading-snug text-gray-900">
+                    이지샵 App 서비스 구축, 유지운영
+                  </h3>
+                </a>
+              </article>
+
+              <article>
+                <a href="#" class="block hover-target" data-cursor-text="view">
+                  <div class="mb-4 h-[200px] w-full bg-primary">
+                    <img
+                      class="h-full w-full object-cover opacity-85 mix-blend-multiply"
+                      src="/img/work_item_07.png"
+                      alt="신세계아이앤씨 안전관리 시스템 Web 구축"
+                    />
+                  </div>
+                  <p class="mb-2 text-xs text-gray-500">Apr 24, 2024</p>
+                  <h3 class="text-xl font-bold leading-snug text-gray-900">
+                    신세계아이앤씨 안전관리 시스템 Web 구축
+                  </h3>
+                </a>
+              </article>
+            </div>
+
+            <div class="md:col-span-3 mt-12 flex flex-col space-y-8">
+              <article>
+                <a href="#" class="block hover-target" data-cursor-text="view">
+                  <div class="mb-4 h-[200px] w-full bg-primary">
+                    <img
+                      class="h-full w-full object-cover opacity-85 mix-blend-multiply"
+                      src="/img/work_item_08.png"
+                      alt="올리브영 Cosmetic PB브랜드 유지운영"
+                    />
+                  </div>
+                  <p class="mb-2 text-xs text-gray-500">Dec 24, 2023</p>
+                  <h3 class="text-xl font-bold leading-snug text-gray-900">
+                    올리브영 Cosmetic PB브랜드 유지운영
+                  </h3>
+                </a>
+              </article>
+
+              <article>
+                <a href="#" class="block hover-target" data-cursor-text="view">
+                  <div class="mb-4 h-[200px] w-full bg-primary">
+                    <img
+                      class="h-full w-full object-cover opacity-85 mix-blend-multiply"
+                      src="/img/work_item_09.png"
+                      alt="다올 디지털뱅크 Fi App 서비스 구축"
+                    />
+                  </div>
+                  <p class="mb-2 text-xs text-gray-500">Dec 24, 2023</p>
+                  <h3 class="text-xl font-bold leading-snug text-gray-900">
+                    다올 디지털뱅크 Fi App 서비스 구축
+                  </h3>
+                </a>
+              </article>
+            </div>
+          </div>
+
+          <div class="mt-32 text-center">
+            <a
+              href="#"
+              class="hover-target group inline-flex items-center gap-4 text-xl font-medium tracking-wide text-gray-900 transition-colors hover:text-primary"
+              data-cursor-text="explore"
+            >
+              <span>View All Projects</span>
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 transition-colors group-hover:border-primary"
+              >
+                <i
+                  class="fa-solid fa-arrow-right -rotate-45 transform transition-transform duration-300 group-hover:rotate-0"
+                ></i>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="relative flex items-center overflow-hidden bg-di9-cyan py-24">
+        <div class="flex animate-marquee whitespace-nowrap">
+          <h2
+            class="px-8 text-6xl font-bold uppercase tracking-tighter text-white md:text-9xl"
+          >
+            Let's create something extraordinary together •
+          </h2>
+          <h2
+            class="px-8 text-6xl font-bold uppercase tracking-tighter text-white md:text-9xl"
+          >
+            Let's create something extraordinary together •
+          </h2>
+        </div>
+      </section>
+
+      <section
+        id="about"
+        class="bg-di9-dark px-8 pb-24 pt-32 text-white/80 lg:px-16"
+      >
+        <div class="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-2">
+          <div>
+            <p class="mb-4 text-xs uppercase tracking-[0.24em] text-di9-cyan">About</p>
+            <h3 class="text-4xl font-semibold leading-tight text-white md:text-5xl">
+              A digital partner focused on high-impact brand and product experience.
+            </h3>
+          </div>
+          <p class="max-w-xl text-lg leading-relaxed">
+            We design interfaces, systems, and stories that help organizations move
+            faster and communicate clearly. Every project is built to balance beauty,
+            performance, and measurable business outcomes.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="transition"
+        class="relative flex h-screen items-center justify-center overflow-hidden bg-di9-dark"
+      >
+        <div class="absolute inset-0 z-0 opacity-20">
+          <img
+            class="h-full w-full object-cover"
+            src="https://storage.googleapis.com/uxpilot-auth.appspot.com/455839ddec-96c38353ef52e8be48bf.png"
+            alt="abstract dark geometric shapes"
+          />
+        </div>
+        <div class="z-10 mx-auto max-w-4xl px-4 text-center">
+          <h2 class="mb-8 text-3xl font-light leading-tight text-white/80 md:text-5xl lg:text-7xl">
+            Curating digital excellence.<br />
+            <span class="font-bold text-white">Our Exhibition.</span>
+          </h2>
+          <div class="mx-auto h-[1px] w-24 bg-di9-cyan"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      id="contact"
+      class="border-t border-white/10 bg-di9-dark px-8 pb-12 pt-20 lg:px-16"
+    >
+      <div
+        class="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-12 md:flex-row md:items-end"
+      >
+        <div>
+          <h3
+            class="hover-target mb-8 text-5xl font-bold tracking-tighter text-white md:text-7xl"
+            data-cursor-text="hi"
+          >
+            di9
+          </h3>
+          <div class="flex flex-col gap-2 text-lg text-white/60">
+            <a
+              href="mailto:hello@di9.com"
+              class="hover-target transition-colors hover:text-di9-cyan"
+              data-cursor-text="mail"
+              >hello@di9.com</a
+            >
+            <p>Seoul, South Korea</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-8 md:items-end">
+          <div class="flex gap-6 text-white/60">
+            <a href="#" class="hover-target transition-colors hover:text-white" data-cursor-text="link"
+              ><i class="fa-brands fa-instagram text-2xl"></i
+            ></a>
+            <a href="#" class="hover-target transition-colors hover:text-white" data-cursor-text="link"
+              ><i class="fa-brands fa-behance text-2xl"></i
+            ></a>
+            <a href="#" class="hover-target transition-colors hover:text-white" data-cursor-text="link"
+              ><i class="fa-brands fa-dribbble text-2xl"></i
+            ></a>
+          </div>
+          <p class="text-sm uppercase tracking-widest text-white/40">
+            © 2024 di9 Agency. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const cursorDot = document.getElementById("cursor-dot");
+      const cursorOutline = document.getElementById("cursor-outline");
+      const hoverTargets = document.querySelectorAll(".hover-target");
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileNav = document.getElementById("mobile-nav");
+      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+
+      const isTouchDevice =
+        window.matchMedia("(pointer: coarse)").matches ||
+        "ontouchstart" in window ||
+        navigator.maxTouchPoints > 0;
+
+      if (isTouchDevice) {
+        document.body.classList.add("is-touch-device");
+      } else {
+        window.addEventListener("mousemove", (e) => {
+          const posX = e.clientX;
+          const posY = e.clientY;
+
+          cursorDot.style.left = posX + "px";
+          cursorDot.style.top = posY + "px";
+
+          setTimeout(() => {
+            cursorOutline.style.left = posX + "px";
+            cursorOutline.style.top = posY + "px";
+          }, 50);
+        });
+
+        hoverTargets.forEach((target) => {
+          target.addEventListener("mouseenter", () => {
+            const text = target.getAttribute("data-cursor-text");
+            cursorOutline.innerText = text ? text : "";
+            cursorOutline.style.width = "82px";
+            cursorOutline.style.height = "82px";
+            cursorOutline.style.backgroundColor = "rgba(0, 187, 240, 0.12)";
+            cursorOutline.style.borderColor = "#00bbf0";
+            cursorOutline.style.color = "#f5f5f5";
+            cursorDot.style.opacity = "0";
+          });
+
+          target.addEventListener("mouseleave", () => {
+            cursorOutline.innerText = "";
+            cursorOutline.style.width = "40px";
+            cursorOutline.style.height = "40px";
+            cursorOutline.style.backgroundColor = "transparent";
+            cursorOutline.style.borderColor = "rgba(0, 187, 240, 0.5)";
+            cursorOutline.style.color = "transparent";
+            cursorDot.style.opacity = "1";
+          });
+        });
+      }
+
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileNav.classList.toggle("is-open");
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNav.classList.remove("is-open");
+        });
+      });
+
+      function setSceneState(targetSceneId) {
+        const scenes = ["scene-1", "scene-2", "scene-3"];
+        scenes.forEach((sceneId) => {
+          const sceneEl = document.getElementById(sceneId);
+          if (!sceneEl) return;
+          if (sceneId === targetSceneId) {
+            sceneEl.classList.remove("is-hidden");
+            sceneEl.classList.add("is-visible");
+          } else {
+            sceneEl.classList.remove("is-visible");
+            sceneEl.classList.add("is-hidden");
+          }
+        });
+      }
+
+      function syncHeroScenes() {
+        const heroSection = document.getElementById("hero");
+        const header = document.getElementById("header");
+        const scene3Num = document.getElementById("scene-3-number");
+        const scene3Text = document.getElementById("scene-3-text");
+        const scrollPos = window.scrollY;
+        const heroTop = heroSection.offsetTop;
+        const heroHeight = heroSection.offsetHeight - window.innerHeight;
+        const progress = Math.max(
+          0,
+          Math.min(1, (scrollPos - heroTop) / Math.max(heroHeight, 1))
+        );
+
+        if (progress < 0.34) {
+          setSceneState("scene-1");
+        } else if (progress < 0.67) {
+          setSceneState("scene-2");
+        } else {
+          setSceneState("scene-3");
+        }
+
+        if (progress >= 0.67) {
+          scene3Num.classList.remove("translate-y-20", "opacity-0");
+          scene3Text.classList.remove("translate-x-20", "opacity-0");
+        } else {
+          scene3Num.classList.add("translate-y-20", "opacity-0");
+          scene3Text.classList.add("translate-x-20", "opacity-0");
+        }
+
+        if (scrollPos > window.innerHeight * 2.4) {
+          header.classList.add("bg-di9-dark/90", "backdrop-blur-md");
+        } else {
+          header.classList.remove("bg-di9-dark/90", "backdrop-blur-md");
+        }
+      }
+
+      window.addEventListener("scroll", syncHeroScenes);
+      window.addEventListener("resize", syncHeroScenes);
+      syncHeroScenes();
+    </script>
+  </body>
+</html>

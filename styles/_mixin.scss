@@ -1,0 +1,27 @@
+@charset 'utf-8';
+
+@function wRem($px) {
+  @return $px/18 + rem;
+}
+
+@function mRem($px) {
+  @return ($px * 2)/28 + rem;
+}
+
+@mixin svgMask($svgName, $svgColor) {
+  mask-image: url($svgName);
+  -webkit-mask-image: url($svgName);
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-position: center;
+  -webkit-mask-position: center;
+  background-color: $svgColor;
+}
+
+@mixin bgSize {
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+}

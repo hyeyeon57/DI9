@@ -1,0 +1,53 @@
+@charset 'utf-8';
+
+/* wide */
+$wideMax: 1920px;
+$wideSize: 18px;
+
+@media screen and (min-width: $wideMax) {
+  html {
+    font-size: $wideSize;
+  }
+}
+
+@for $i from 1 to 640 {
+  @media screen and (max-width: ( $wideMax - ( 1px * $i ) )) {
+    html {
+      font-size: ($wideSize - (0.009375 * $i));
+    }
+  }
+}
+
+/* middle */
+$middleMax: 1280px;
+$middleSize: 18px;
+
+@media screen and (max-width: $middleMax) {
+  html {
+    font-size: $middleSize;
+  }
+}
+@for $i from 1 to 530 {
+  @media screen and (max-width: ( $middleMax - ( 1px * $i ) )) {
+    html {
+      font-size: ($middleSize - (0.01 * $i));
+    }
+  }
+}
+
+/* small */
+$smallMax: 750px;
+$smallSize: 28px;
+
+@media screen and (max-width: $smallMax) {
+  html {
+    font-size: $smallSize;
+  }
+}
+@for $i from 1 to 470 {
+  @media screen and (max-width: ( $smallMax - ( 1px * $i ) )) {
+    html {
+      font-size: ($smallSize - (0.0373333333333333 * $i));
+    }
+  }
+}
