@@ -208,7 +208,7 @@
       }
 
       .moves-draw-svg {
-        width: 3.45em;
+        width: 3.9em;
         height: 0.95em;
         overflow: visible;
       }
@@ -399,6 +399,66 @@
         animation: particlesFloat 9s ease-in-out infinite alternate,
           particlesTwinkle 3.4s ease-in-out infinite;
         pointer-events: none;
+      }
+
+      .hero-bubbles {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .hero-bubbles .bubble {
+        position: absolute;
+        left: var(--x, 50%);
+        bottom: -14%;
+        width: var(--size, 14px);
+        height: var(--size, 14px);
+        border-radius: 999px;
+        background: radial-gradient(
+          circle at 30% 28%,
+          rgba(255, 255, 255, 0.82) 0%,
+          rgba(255, 255, 255, 0.38) 28%,
+          rgba(150, 226, 255, 0.26) 65%,
+          rgba(120, 206, 244, 0.1) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow:
+          inset 0 0 10px rgba(255, 255, 255, 0.24),
+          0 0 14px rgba(173, 232, 255, 0.2);
+        opacity: 0;
+        animation:
+          bubbleRise var(--dur, 12s) linear infinite,
+          bubblePulse calc(var(--dur, 12s) * 0.38) ease-in-out infinite;
+        animation-delay: var(--delay, 0s), var(--delay, 0s);
+      }
+
+      @keyframes bubbleRise {
+        0% {
+          transform: translate3d(0, 0, 0) scale(0.75);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.75;
+        }
+        75% {
+          opacity: 0.58;
+        }
+        100% {
+          transform: translate3d(var(--drift, 20px), -120vh, 0) scale(1.08);
+          opacity: 0;
+        }
+      }
+
+      @keyframes bubblePulse {
+        0%,
+        100% {
+          filter: brightness(0.95);
+        }
+        50% {
+          filter: brightness(1.2);
+        }
       }
 
       @keyframes waterSurfaceShift {
@@ -617,6 +677,19 @@
           <div class="hero-water-light secondary"></div>
           <div class="hero-water-caustics"></div>
           <div class="hero-water-particles"></div>
+          <div class="hero-bubbles" aria-hidden="true">
+            <span class="bubble" style="--x: 6%; --size: 10px; --dur: 9s; --delay: -4s; --drift: 20px"></span>
+            <span class="bubble" style="--x: 13%; --size: 14px; --dur: 11s; --delay: -8s; --drift: 34px"></span>
+            <span class="bubble" style="--x: 21%; --size: 12px; --dur: 10.4s; --delay: -2s; --drift: 26px"></span>
+            <span class="bubble" style="--x: 31%; --size: 18px; --dur: 12.8s; --delay: -10s; --drift: 44px"></span>
+            <span class="bubble" style="--x: 40%; --size: 11px; --dur: 9.8s; --delay: -6s; --drift: 24px"></span>
+            <span class="bubble" style="--x: 48%; --size: 16px; --dur: 12.2s; --delay: -12s; --drift: 38px"></span>
+            <span class="bubble" style="--x: 57%; --size: 9px; --dur: 8.8s; --delay: -1s; --drift: 16px"></span>
+            <span class="bubble" style="--x: 66%; --size: 13px; --dur: 10.6s; --delay: -7s; --drift: 28px"></span>
+            <span class="bubble" style="--x: 74%; --size: 17px; --dur: 13s; --delay: -11s; --drift: 42px"></span>
+            <span class="bubble" style="--x: 82%; --size: 12px; --dur: 9.4s; --delay: -5s; --drift: 22px"></span>
+            <span class="bubble" style="--x: 90%; --size: 15px; --dur: 11.6s; --delay: -9s; --drift: 36px"></span>
+          </div>
           <div
             data-parallax-speed="0.18"
             class="parallax-layer absolute left-1/4 top-1/4 h-96 w-96 animate-blob rounded-full bg-white/16 opacity-55 mix-blend-screen blur-3xl filter"
@@ -649,10 +722,10 @@
                       aria-hidden="true"
                     >
                       <text class="draw-letter" x="0" y="145" style="--draw-delay: 0s">m</text>
-                      <text class="draw-letter" x="130" y="145" style="--draw-delay: 0.12s">o</text>
-                      <text class="draw-letter" x="242" y="145" style="--draw-delay: 0.24s">v</text>
-                      <text class="draw-letter" x="350" y="145" style="--draw-delay: 0.36s">e</text>
-                      <text class="draw-letter" x="456" y="145" style="--draw-delay: 0.48s">s</text>
+                      <text class="draw-letter" x="172" y="145" style="--draw-delay: 0.12s">o</text>
+                      <text class="draw-letter" x="296" y="145" style="--draw-delay: 0.24s">v</text>
+                      <text class="draw-letter" x="416" y="145" style="--draw-delay: 0.36s">e</text>
+                      <text class="draw-letter" x="516" y="145" style="--draw-delay: 0.48s">s</text>
                     </svg>
                   </span>
                   people</span
